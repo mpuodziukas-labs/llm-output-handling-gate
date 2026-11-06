@@ -1,0 +1,8 @@
+{
+  "min_attacks": 200,
+  "min_benign": 100,
+  "min_attacks_per_sink": 25,
+  "min_benign_per_sink": 10,
+  "attack_neutralized_wilson_lower_min": 0.98,
+  "benign_altered_wilson_upper_max": 0.05
+}
