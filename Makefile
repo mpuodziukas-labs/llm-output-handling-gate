@@ -13,3 +13,6 @@ mutants:
 
 regen:
 	$(PYTHON) -P -m llm_output_gate.gate --out results.json
+
+.PHONY: selftest
+selftest: mutants  ## planted-bug run: every planted bug must be caught

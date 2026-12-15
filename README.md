@@ -12,6 +12,12 @@ and deterministic.
 
 The corpus is synthetic, hand-built from templates at a fixed seed, and no model is called. The numbers show that the encoders and validators neutralize the attack shapes in this corpus and leave its benign samples unchanged. They do not show that no bypass exists. See Limitations.
 
+## Quickstart
+
+```sh
+make test
+```
+
 ## Sinks and controls
 
 | Sink | Control | Notes |
