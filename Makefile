@@ -1,6 +1,7 @@
 # prevents: a repo with no single test, mutation and regen entry point
 PYTHON ?= python3
 export PYTHONDONTWRITEBYTECODE = 1
+export PYTHONPATH = .
 
 .PHONY: test mutants regen
 
