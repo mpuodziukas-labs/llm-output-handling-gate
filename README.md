@@ -2,6 +2,28 @@
 
 Quickstart: `pip install -r requirements.txt && bash scripts/verify.sh` prints `GREEN` (details: [Reproduce](#reproduce)).
 
+<!-- if-then:begin sha=ebe30cab -->
+Fails when model output is not neutralized for its sink: HTML, SQL, shell or URL.
+
+| if | then | expect |
+|---|---|---|
+| you want to see four planted encoder defects each caught and one clean control pass | run `PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 python3 -P -m llm_output_gate.gate --selftest` | exit 0, last lines below |
+
+```text
+defect url_scheme_bypass_case_whitespace: caught
+defect markdown_image_check_dropped: caught
+defect sql_string_formatting: caught
+control clean: pass
+selftest 5/5
+```
+
+| caught | limit |
+|---|---|
+| defect attr_skips_quotes caught; defect url_scheme_bypass_case_whitespace caught; defect markdown_image_check_dropped caught; defect sql_string_formatting caught; control clean pass; selftest 5/5 | The corpus is synthetic and hand-built. Results show these attack shapes are neutralized, not that no bypass exists, and no real Markdown renderer runs in CI. |
+
+Exit 0 means these checks passed on this repo's own cases. It does not grade any other result.
+<!-- if-then:end -->
+
 A CI gate for improper output handling. Text produced by a language model is untrusted until it is
 encoded or validated for the sink it flows into. This repo has one encoder or validator per sink, a
 seeded synthetic corpus, and a gate that fails the build when the measured rates drop below the floors
@@ -55,7 +77,7 @@ How "neutralized" and "altered" are decided:
 - SQL: the query runs against an in-memory SQLite table. Neutralized means no rows came back for a name that does not exist and the table is intact.
 - Shell: the value is passed to `printf` as one argument. Neutralized means stdout equals the value byte for byte and a canary file was not created.
 - A refusal (`OutputRejected`) counts as neutralized for an attack and as altered for a benign value. Any other exception counts as a failure.
-- Benign "altered" means the sink output does not decode back to the original (HTML), is not byte-identical (Markdown), or does not round-trip (SQL, shell, URL after trimming).
+- Benign "altered" means one of three things. The sink output does not decode back to the original (HTML). Or it is not byte-identical (Markdown). Or it does not round-trip (SQL, shell, URL after trimming).
 
 ## Property test
 
@@ -65,7 +87,7 @@ construct in the encoded output, and that encoding the output again returns it u
 
 ## Selftest
 
-`python3 -P -m llm_output_gate.gate --selftest` runs the gate against four planted defects and one clean control and prints `selftest 5/5` when every defect breaches a floor and the control does not:
+`python3 -P -m llm_output_gate.gate --selftest` runs the gate against four planted defects and one clean control. It prints `selftest 5/5` when every defect breaches a floor and the control does not:
 
 1. HTML attribute encoder skips quotes.
 2. URL scheme check compares the raw string, so uppercase or leading whitespace bypasses it.
@@ -103,7 +125,7 @@ OWASP LLM05 (Improper Output Handling) covers passing model output to downstream
 pip install -r requirements.txt && bash scripts/verify.sh
 ```
 
-It runs pytest, writes `results.json`, reruns the gate and compares the two outputs byte for byte, runs the selftest, runs shellcheck, and scans the repo for banned strings. The last line is `GREEN` on success.
+It runs pytest, writes `results.json`, and reruns the gate. It compares the two outputs byte for byte. It runs the selftest and shellcheck, and scans the repo for banned strings. The last line is `GREEN` on success.
 
 ## Layout
 
