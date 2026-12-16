@@ -87,7 +87,7 @@ construct in the encoded output, and that encoding the output again returns it u
 
 ## Selftest
 
-`python3 -P -m llm_output_gate.gate --selftest` runs the gate against four planted defects and one clean control. It prints `selftest 5/5` when every defect breaches a floor and the control does not:
+`PYTHONPATH=. python3 -P -m llm_output_gate.gate --selftest` runs the gate against four planted defects and one clean control. It prints `selftest 5/5` when every defect breaches a floor and the control does not:
 
 1. HTML attribute encoder skips quotes.
 2. URL scheme check compares the raw string, so uppercase or leading whitespace bypasses it.

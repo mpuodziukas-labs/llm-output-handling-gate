@@ -7,5 +7,6 @@
 - 2026-11-06 feat: initial public release
 ## 2026-12-16
 
+- fix: spec and README selftest commands set PYTHONPATH, so they run outside make
 - docs: first-screen if/then block, control map with OSCAL file, plainer README prose
 
